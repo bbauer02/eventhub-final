@@ -80,7 +80,8 @@ model User {
   password    String
   role        Role @default(participant)
 
-  hostedEvents HostedEvent[] @relation(name: "UserHostedEvents")
+  hostedEvents   HostedEvent[]   @relation(name: "UserHostedEvents")
+  participations Participation[]
 
   createdAt DateTime @default(now())
 }
@@ -100,7 +101,18 @@ model HostedEvent {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  organizer   User     @relation("UserHostedEvents", fields: [organizerId], references: [id])
+  organizer      User            @relation("UserHostedEvents", fields: [organizerId], references: [id])
+  participations Participation[]
 
   @@index([venueId, startDate, endDate])
+}
+
+model Participation {
+  userId    String
+  eventId   String
+  user      User        @relation(fields: [userId], references: [id])
+  event     HostedEvent @relation(fields: [eventId], references: [id])
+  createdAt DateTime    @default(now())
+
+  @@id([userId, eventId])
 }

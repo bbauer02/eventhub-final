@@ -11,7 +11,7 @@ export namespace EventListModel {
         }
         capacity: number
         price: number
-        status: "draft" | "published" | "archived";
+        status: "scheduled" | "published" | "cancelled";
         coverUrl?: string;
     };
 

@@ -27,9 +27,9 @@ export default function EventCard({ event, onClick }: Props) {
                 color={
                     event.status === "published"
                     ? "success"
-                    : event.status === "draft"
-                    ? "warning"
-                    : "default"
+                    : event.status === "scheduled"
+                    ? "info"
+                    : "error"
                 }
                 variant="outlined"
                 />

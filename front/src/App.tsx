@@ -6,6 +6,8 @@ import { RegisterForm } from './modules/register-user/ui/pages/RegisterForm'
 import PrivateRoute from './modules/base/router/PrivateRoute'
 import RoleRoute from './modules/base/router/RoleRoute'
 import EventsPage from './modules/displayEvents/ui/EventsPage'
+import MyEventsPage from './modules/displayEvents/ui/MyEventsPage'
+import { EventDetailPage } from './modules/event-detail/ui/pages/EventDetailPage'
 
 function App() {
 
@@ -14,6 +16,10 @@ function App() {
       <Routes>
         <Route path="/" element={<Layout />}>
           <Route path="/" element={<EventsPage />} />
+          <Route element={<PrivateRoute />}>
+            <Route path="my-events" element={<MyEventsPage />} />
+          </Route>
+          <Route path="event/:id" element={<EventDetailPage />} />
           <Route path='register' element={<RegisterForm />} />
           <Route path='login' element={<LoginForm />} />
 

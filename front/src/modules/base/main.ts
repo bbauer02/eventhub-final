@@ -5,6 +5,8 @@ import { SaveEventApi } from "../create-event/api/save-event.api";
 import { LoginUserApi } from "../login-user/api/login-user.api";
 import { RegisterUserApi } from "../register-user/api/register-user.api";
 import { ListEventsApi } from "../displayEvents/api/list-events.api";
+import { MyEventsApi } from "../displayEvents/api/my-events.api";
+import { EventDetailApi } from "../event-detail/api/event-detail.api";
 
 export class App {
     public dependencies: Dependencies;
@@ -21,7 +23,9 @@ export class App {
             saveEvent: new SaveEventApi(),
             registerGateway: new RegisterUserApi(),
             loginUserApi: new LoginUserApi(),
-            listEventsApi: new ListEventsApi()
+            listEventsApi: new ListEventsApi(),
+            myEventsApi: new MyEventsApi(),
+            eventDetailApi: new EventDetailApi()
         };
     }
 }

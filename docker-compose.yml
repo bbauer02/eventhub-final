@@ -3,7 +3,7 @@ services:
     build: ./front
     container_name: frontend
     expose:
-      - "3000"
+      - "80"
     networks:
       - app-network
 
@@ -15,9 +15,12 @@ services:
     expose:
       - "5000"
     environment:
-      - NODE_ENV=production
+      - NODE_ENV=development
     depends_on:
-      - postgres
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
     networks:
       - app-network
 
@@ -27,10 +30,11 @@ services:
     volumes:
       - ./back:/app
     env_file:
-    - ./back/.env
+      - ./back/.env
     depends_on:
-      - postgres
-    command: ./scripts/run-migrations.sh
+      postgres:
+        condition: service_healthy
+    command: sh ./scripts/run-migrations.sh
     networks:
       - app-network
 
@@ -42,6 +46,11 @@ services:
       - ./back/.env
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d eventhub"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
     networks:
       - app-network
     ports:

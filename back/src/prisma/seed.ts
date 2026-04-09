@@ -4,11 +4,12 @@ import bcrypt from "bcrypt";
 const prisma = new PrismaClient();
 
 async function main() {
+    await prisma.participation.deleteMany()
     await prisma.slot.deleteMany()
     await prisma.calendar.deleteMany()
-    await prisma.venue.deleteMany()
     await prisma.hostedEvent.deleteMany()
     await prisma.user.deleteMany()
+    await prisma.venue.deleteMany()
 
     await prisma.venue.create({
         data: {
@@ -49,18 +50,37 @@ async function main() {
         }
     });
 
-    const hashedPassword = await bcrypt.hash('qwerty', 10);
-
+    const hashedPassword = await bcrypt.hash('Test1234!', 10);
 
     await prisma.user.create({
         data: {
             id: 'usr-001',
             firstname: 'Alice',
             lastname: 'Smith',
-            email: 'alice@example.com',
+            email: 'organizer@eventhub.com',
             password: hashedPassword,
             role: 'organizer'
         }
+    });
+
+    await prisma.user.create({
+        data: {
+            id: 'usr-002',
+            firstname: 'Bob',
+            lastname: 'Martin',
+            email: 'participant@eventhub.com',
+            password: hashedPassword,
+            role: 'participant'
+        }
+    });
+
+    // Create calendars for each venue
+    await prisma.calendar.create({
+        data: { venueId: 'loc-001' }
+    });
+
+    await prisma.calendar.create({
+        data: { venueId: 'loc-002' }
     });
 
     await prisma.hostedEvent.createMany({

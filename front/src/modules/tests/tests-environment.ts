@@ -5,6 +5,8 @@ import { createStore, type AppState } from "@eventhub/store/store";
 import { MockLoginGateway } from "../login-user/tests/mock-login.gateway";
 import { MockRegisterGateway } from "../register-user/tests/mock.register-gateway";
 import { ListEventsApi } from "../displayEvents/api/list-events.api";
+import { MyEventsApi } from "../displayEvents/api/my-events.api";
+import { EventDetailApi } from "../event-detail/api/event-detail.api";
 
 /**
  * Create testing dependencies with provided defaults
@@ -19,6 +21,8 @@ const createDependencies = (
   registerGateway: new MockRegisterGateway(),
   loginUserApi: new MockLoginGateway(),
   listEventsApi: new ListEventsApi(),
+  myEventsApi: new MyEventsApi(),
+  eventDetailApi: new EventDetailApi(),
   ...dependencies,
 });
 

@@ -35,4 +35,4 @@ COPY --from=builder /app/prisma ./prisma
 EXPOSE 5000
 
 # Lancer le serveur
-CMD ["sh", "-c", "echo '✅ backend ready to start'; node dist/api/main.js"]
+CMD ["node", "dist/api/server.js"]

@@ -93,11 +93,7 @@ export class HostedEvent {
             throw new Error("Event is too soon")
         }
         
-        if (this.isTooLong()) {
-            throw new Error("Event is too long")
-        }
-
-        if (this.hasNotEnoughCapacity()) {
+if (this.hasNotEnoughCapacity()) {
             throw new Error("Event capacity is not enough")
         }
 

@@ -11,29 +11,27 @@ declare module 'express-serve-static-core' {
 
 export const authMiddleware = (container: DIContainer) => {
     return async (req: Request, res: Response, next: NextFunction) : Promise<any> => {
-        // const authorization = req.headers.authorization;
-        // if (!authorization) {
-        //     return res.jsonError('Unauthorized', 403);
-        // }
+        try {
+            const token = req.cookies?.accessToken
 
-        // const token = extractToken(authorization);
-        const token = req.cookies?.accessToken
-        
-        if (!token) {
-            return res.jsonError('Unauthorized', 403);
+            if (!token) {
+                return res.jsonError('Unauthorized', 401);
+            }
+
+            const user = await container.resolve('authenticator').authenticate(token);
+            if (!user) {
+                return res.jsonError('Unauthorized', 401);
+            }
+
+            req.user = {
+                userId: user.props.id,
+                email: user.props.email,
+                role: Role[user.props.role]
+            };
+
+            next();
+        } catch (error) {
+            return res.jsonError('Unauthorized', 401);
         }
-
-        const user = await container.resolve('authenticator').authenticate(token);
-        if (!user) {
-            return res.jsonError('Unauthorized 1', 403);
-        }
-
-        req.user = {
-            userId: user.props.id,
-            email: user.props.email,
-            role: Role[user.props.role]
-        };
-        
-        next();
     }
 }

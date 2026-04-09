@@ -44,9 +44,6 @@ export const authSlice = createSlice({
                 role: action.payload.role
             };
             
-            // ✅ TEMPORAIRE : Log pour déboguer
-            console.log("✅ handleSuccessLoginUser payload:", action.payload);
-            console.log("✅ handleSuccessLoginUser state.user:", state.user);
         },
         handleErrorLoginUser: (state, action: PayloadAction<string>) => {
             state.status = "error";

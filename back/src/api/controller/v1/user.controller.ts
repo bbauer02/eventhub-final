@@ -30,8 +30,8 @@ export const registerUser = (container: DIContainer) => {
             const result = await container.resolve('registerUserUseCase').execute(payload);
 
             return res.jsonSuccess(result, 201);
-        } catch (error) {
-            logger.error(error)
+        } catch (error: any) {
+            logger.error(error?.message || error)
             next(error);
         }
     };
@@ -60,7 +60,7 @@ export const loginUser = (container: DIContainer) => {
 
             res.cookie("accessToken", token, {
                 httpOnly: true,
-                secure: true,
+                secure: process.env.NODE_ENV === 'production',
                 sameSite: "lax",
                 maxAge: 3600 * 24 * 7 * 1000 // 1 semaine
             })
@@ -72,11 +72,28 @@ export const loginUser = (container: DIContainer) => {
                     role: user.props.role
                 }
             }, 200);
-        } catch (error) {
-            logger.error(error)
+        } catch (error: any) {
+            logger.error(error?.message || error)
             next(error);
         }
     };
+}
+
+export const logoutUser = async (
+    req: Request,
+    res: Response,
+    next: NextFunction
+) : Promise<any> => {
+    try {
+        res.clearCookie("accessToken", {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: "lax",
+        });
+        return res.jsonSuccess({ message: "Logged out" }, 200);
+    } catch (error) {
+        next(error);
+    }
 }
 
 export const me = async (

@@ -1,8 +1,9 @@
 import { useSelector } from "react-redux";
 import { Link as RouterLink, useNavigate } from "react-router-dom";
 import { useAppDispatch, type AppState } from "../../../../store/store";
-import { Box, Button, Link, Stack } from "@mui/material";
+import { Box, Button, Stack } from "@mui/material";
 import { authActions } from "@eventhub/modules/login-user/store/login-user.slice";
+import axios from "axios";
 
 export const Header : React.FC<{}> = () => {
     const { isAuthenticated, user } = useSelector((state: AppState) => state.auth);
@@ -26,6 +27,16 @@ export const Header : React.FC<{}> = () => {
             justifyContent="space-between"
             sx={{ width: "100%" }}
         >
+            <Button
+                component={RouterLink}
+                to="/"
+                variant="text"
+                color="primary"
+                sx={{ fontWeight: 700, fontSize: "1.1rem" }}
+            >
+                EventHub
+            </Button>
+
             {!isAuthenticated ? (
             <Stack direction="row" spacing={2}>
                 <Button
@@ -47,31 +58,32 @@ export const Header : React.FC<{}> = () => {
             </Stack>
             ) : (
             <Stack direction="row" spacing={2}>
-                {isAuthenticated && user?.role === "organizer" && (
+                {user?.role === "organizer" && (
                 <Button
                     component={RouterLink}
                     to="/create-event"
                     variant="contained"
                     color="secondary"
                 >
-                    New Event
+                    Nouvel Event
                 </Button>
                 )}
                 <Button
                     component={RouterLink}
-                    to="/events"
+                    to="/my-events"
                     variant="outlined"
-                    color="secondary"
+                    color="primary"
                 >
-                My Events
+                    Mes inscriptions
                 </Button>
                 <Button
-                    onClick={() => {
+                    onClick={async () => {
+                        await axios.post("/api/v1/user/logout", {}, { withCredentials: true });
                         dispatch(authActions.logout());
                         navigate("/login");
                     }}
                     variant="outlined"
-                    color="secondary"
+                    color="error"
                 >
                 Logout
                 </Button>

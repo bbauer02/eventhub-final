@@ -24,6 +24,8 @@ import { IUserRepository } from "@user/application/ports/user-repository.interfa
 import { PostgresUserRepository } from "@user/infrastructure/repositories/postres-user.repository";
 import { PostgresVenueRepository } from "@venue/infrastructure/repositories/postgres-venue.repository";
 import { ICalendarRepositoryForEvent } from "modules/event-management/application/ports/calendar-repository-for-event.interface";
+import { IParticipationRepository } from "@event/application/ports/participation-repository.interface";
+import { PostgresParticipationRepository } from "@event/infrastructure/repositories/postgres-participation.repository";
 import { getEnv } from "./get-env";
 import { RegisterUseCase } from "@user/application/usecases/register.usecase";
 import { IPasswordPolicy } from "@user/application/ports/password-policy.interface";
@@ -52,6 +54,7 @@ export interface Dependencies {
     passwordPolicy: IPasswordPolicy
     passwordHasher: IPasswordHasher
     tokenGenerator: ITokenGenerator
+    participationRepository: IParticipationRepository
     createEventUseCase: CreateEventUseCase
     registerUserUseCase: RegisterUseCase
     loginUserUseCase: LoginUseCase
@@ -84,6 +87,7 @@ export const createContainer = () => {
         passwordHasher: asClass(BcryptPasswordHasher).singleton(),
         tokenGenerator: asClass(JwtTokenGenerator).singleton(),
 
+        participationRepository: asClass(PostgresParticipationRepository).singleton(),
         createEventUseCase: asClass(CreateEventUseCase).singleton(),
         registerUserUseCase: asClass(RegisterUseCase).singleton(),
         loginUserUseCase: asClass(LoginUseCase).singleton(),

@@ -35,7 +35,7 @@ export class TestApp {
 
     async resetDatabase() {
         const prisma = this.container.resolve('prisma');
-        const tableNames = ['User', 'Venue', 'HostedEvent', 'Calendar', 'Slot'];
+        const tableNames = ['Participation', 'Slot', 'Calendar', 'HostedEvent', 'User', 'Venue'];
 
         for (const table of tableNames) {
             await prisma.$executeRawUnsafe(`TRUNCATE TABLE "${table}" RESTART IDENTITY CASCADE`);

@@ -28,7 +28,14 @@ export const useLoginForm = () => {
     async function submit() {
         const ok = await dispatch(loginUserAction(form));
         if(ok) {
-            navigate('/create-event')
+            navigate('/')
+        }
+    }
+
+    async function quickLogin(email: string, password: string) {
+        const ok = await dispatch(loginUserAction({ email, password }));
+        if(ok) {
+            navigate('/')
         }
     }
 
@@ -49,6 +56,7 @@ export const useLoginForm = () => {
         // networkError,
         isSubmittable: isSubmittable(),
         updateField,
-        submit
+        submit,
+        quickLogin
     }
 }

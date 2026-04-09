@@ -1,6 +1,7 @@
 import { useAppDispatch, type AppState } from "@eventhub/store/store"
 import { useEffect, useRef, useState } from "react"
 import { useSelector } from "react-redux"
+import { useNavigate } from "react-router-dom"
 import { fetchVenuesAction } from "../actions/fetch-venues.action"
 import { saveEventAction } from "../actions/save-event.action"
 import { CreateEventForm } from "../domain/forms/create-event.form"
@@ -15,8 +16,11 @@ export const useCreateEvent = () => {
         setForm(newState)
     }
 
-    function submit() {
-        dispatch(saveEventAction(form))
+    async function submit() {
+        const ok = await dispatch(saveEventAction(form))
+        if (ok) {
+            navigate("/")
+        }
     }
 
     function isSubmittable() {
@@ -24,6 +28,7 @@ export const useCreateEvent = () => {
     }
 
     const dispatch = useAppDispatch()
+    const navigate = useNavigate()
 
     // Chargement des venues
     useEffect(() => {
